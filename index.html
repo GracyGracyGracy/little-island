@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>A Little Island of Possibilities</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #e9eee6;
+        color: #35493e;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        overflow: hidden;
+      }
+      #scene {
+        position: fixed;
+        inset: 0;
+      }
+      .button,
+      button,
+      a.link {
+        border: 1px solid #bcc8b9;
+        background: #fffaf0;
+        color: #35493e;
+        border-radius: 25px;
+        padding: 10px 17px;
+        font: inherit;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      button:hover,
+      a.link:hover {
+        background: #e4e9d5;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #867b59;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, serif;
+        font-weight: 400;
+      }
+      .bottom {
+        position: absolute;
+        left: 4vw;
+        bottom: 25px;
+        font-size: 12px;
+        color: #607266;
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+      .toolbar {
+        position: absolute;
+        right: 4vw;
+        bottom: 26px;
+        display: flex;
+        gap: 7px;
+      }
+      .toolbar button {
+        width: 43px;
+        height: 43px;
+        padding: 0;
+        font-size: 20px;
+      }
+      .map {
+        position: absolute;
+        right: 4vw;
+        top: 23%;
+        width: 170px;
+        background: #fffaf0e6;
+        padding: 15px;
+        border: 1px solid #d4d9c8;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px #45534213;
+      }
+      .map strong {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+      }
+      .map button {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: 8px;
+        border: 0;
+        padding: 9px 4px;
+        background: transparent;
+        border-radius: 8px;
+        text-align: left;
+        font-size: 13px;
+      }
+      .map button:hover {
+        background: #e6e9d9;
+      }
+      .legend {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--c);
+      }
+      .marker {
+        position: absolute;
+        transform: translate(-50%, -100%);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: #fffaf0ea;
+        border: 1px solid #e7dcc5;
+        border-radius: 18px;
+        padding: 5px 10px;
+        font-size: 12px;
+        box-shadow: 0 3px 9px #3b4b3835;
+        white-space: nowrap;
+        cursor: pointer;
+        color: #425041;
+      }
+      .marker:hover {
+        background: #f9d99b;
+        z-index: 5;
+      }
+      .marker:after {
+        content: "";
+        position: absolute;
+        left: 48%;
+        bottom: -5px;
+        width: 8px;
+        height: 8px;
+        transform: rotate(45deg);
+        background: #fffaf0;
+        border-bottom: 1px solid #e7dcc5;
+        border-right: 1px solid #e7dcc5;
+      }
+      .panel {
+        position: absolute;
+        z-index: 9;
+        right: 3vw;
+        top: 90px;
+        bottom: 85px;
+        width: min(420px, 94vw);
+        overflow: auto;
+        background: #fffaf2f5;
+        border: 1px solid #d4d4bd;
+        border-radius: 19px;
+        box-shadow: 0 20px 70px #35493e38;
+        padding: 26px;
+      }
+      .panel[hidden] {
+        display: none;
+      }
+      .close {
+        float: right;
+        padding: 5px 11px;
+      }
+      .panel h2 {
+        font-size: 35px;
+        margin: 15px 0 6px;
+        color: #3d5245;
+      }
+      .panel h3 {
+        font-size: 21px;
+        margin: 8px 0;
+      }
+      .card {
+        padding: 15px 0;
+        border-bottom: 1px solid #dedbcc;
+      }
+      .card label,
+      .muted {
+        font-size: 12px;
+        color: #797e6e;
+      }
+      .cover {
+        display: grid;
+        place-items: center;
+        height: 105px;
+        background: linear-gradient(135deg, #dde4cc, #eac7a0);
+        border-radius: 9px;
+        font: 33px Georgia;
+        color: #806747;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .row button {
+        padding: 6px 11px;
+      }
+      textarea,
+      input {
+        display: block;
+        width: 100%;
+        border: 1px solid #cdd2c4;
+        background: white;
+        padding: 11px;
+        border-radius: 8px;
+        font: inherit;
+        margin: 8px 0;
+      }
+      textarea {
+        min-height: 80px;
+      }
+      .status {
+        color: #a15943;
+      }
+      #load {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        color: #6b795c;
+      }
+      .mobile-note {
+        display: none;
+      }
+      #sky {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #scene {
+        touch-action: none;
+        cursor: grab;
+      }
+      #scene:active {
+        cursor: grabbing;
+      }
+      .map {
+        top: 50%;
+        transform: translateY(-50%);
+        width: 204px;
+        right: 2.5vw;
+        padding: 19px 15px;
+        background: #fffbeeeb;
+        border: 1px solid #fffffff0;
+        box-shadow:
+          0 9px 30px #4a654a12,
+          0 2px 4px #61523f0c;
+        border-radius: 22px;
+      }
+      .map strong {
+        display: block;
+        text-align: center;
+        letter-spacing: 0.02em;
+        font:
+          600 18px Georgia,
+          serif;
+        margin-bottom: 9px;
+        text-transform: none;
+      }
+      .map button {
+        font-size: 14px;
+        padding: 10px 8px;
+        white-space: nowrap;
+      }
+      .map button.highlight {
+        background: #ede7d3;
+      }
+      .legend {
+        width: 11px;
+        height: 11px;
+        box-shadow:
+          inset 0 2px 1px #ffffff54,
+          0 0 0 2px #fff;
+        border: 1px solid #0001;
+      }
+      .marker {
+        font-size: 14px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 17px;
+        background: #fffbec;
+        border-color: #fff9df;
+        box-shadow:
+          0 2px 0 #c2ac81,
+          0 5px 12px #4e412534;
+        transition:
+          background 0.15s,
+          opacity 0.15s;
+      }
+      .marker:after {
+        left: calc(50% - 4px + var(--tip, 0px));
+        background: inherit;
+        border-color: #c2ac81;
+      }
+      .marker:hover,
+      .marker.highlight {
+        background: #ffe3ac;
+        z-index: 4;
+      }
+      .marker[data-id="dog"] {
+        z-index: 3;
+        flex-direction: column;
+        gap: 2px;
+        background: #ffce6c;
+        color: #50371b;
+        border: 2px solid #fff6d8;
+        border-radius: 16px;
+        padding: 6px 12px;
+        line-height: 1.28;
+        box-shadow: 0 2px 0 #b77b35, 0 5px 12px #58360845;
+      }
+      .marker[data-id="dog"]::after {
+        border-color: #b77b35;
+        bottom: -6px;
+      }
+      .skill-name {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 15px;
+        font-weight: 750;
+      }
+      .skill-name::before {
+        content: "🐾";
+        width: 18px;
+        font-size: 14px;
+      }
+      .marker[data-id="dog"].highlight {
+        background: #ffb943;
+      }
+      .marker.highlight .skill-name::before {
+        content: "♫";
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .marker.invitation::before {
+          content: "";
+          position: absolute;
+          inset: -3px;
+          border-radius: inherit;
+          pointer-events: none;
+          animation: welcome 1.9s ease-out 3;
+        }
+        @keyframes welcome {
+          0% { box-shadow: 0 0 0 0 #f2a321c9; }
+          80%, 100% { box-shadow: 0 0 0 10px #f2a32100; }
+        }
+      }
+      @media (max-width: 700px) {
+        .marker[data-id="dog"] { padding: 4px 8px; gap: 1px; }
+        .skill-name { font-size: 13px; }
+      }
+      @media (max-width: 560px) {
+        .marker[data-id="projects"] {
+          width: min-content;
+          padding: 5px 7px;
+          white-space: normal;
+          line-height: 1.2;
+        }
+      }
+      .bottom {
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        pointer-events: none;
+        font-size: 14px;
+        color: #506353;
+      }
+      .panel {
+        font-size: 16px;
+      }
+      .panel h2 {
+        margin-top: 24px;
+      }
+      .panel:has(.availability),
+      .panel:has(#panelBody > article:only-of-type) {
+        bottom: auto;
+        max-height: calc(100% - 145px);
+        background: #fffaf2;
+      }
+      .availability {
+        text-wrap: balance;
+        font-size: 19px;
+        white-space: pre-wrap;
+        line-height: 1.6;
+      }
+      @media (max-width: 960px) {
+        .map {
+          display: none;
+        }
+        .mobile-note {
+          display: block;
+        }
+        .bottom span:first-child {
+          display: none;
+        }
+        .bottom {
+          left: 4vw;
+          transform: none;
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 700px) {
+        .toolbar {
+          bottom: 17px;
+        }
+        .bottom {
+          bottom: 26px;
+        }
+        .marker {
+          font-size: 12px;
+          padding: 4px 8px;
+        }
+        .panel {
+          right: 3vw;
+          top: 65px;
+          bottom: 70px;
+        }
+      }
+      @media (max-width: 355px) {
+        .bottom {
+          display: none;
+        }
+      }
+      .panel:has(.toolkit) {
+        width: min(480px, 94vw);
+        background: #fffaf2;
+        scrollbar-width: thin;
+        scrollbar-color: #bcc5ad transparent;
+      }
+      .toolkit {
+        padding-top: 0;
+      }
+      .toolkit h4 {
+        margin: 18px 0 10px;
+        font-weight: 600;
+        font-size: 14px;
+        color: #6e7556;
+      }
+      .toolkit ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        list-style: none;
+        gap: 11px 12px;
+        margin: 0;
+        padding: 0;
+      }
+      .toolkit li {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        line-height: 1.25;
+        font-size: 15px;
+      }
+      .toolkit img {
+        object-fit: contain;
+        flex: none;
+        border-radius: 5px;
+      }
+      .toolkit img[src$="tripo.png"] {
+        background: #1d2024;
+      }
+      .panel .close {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+      }
+      @media (max-width: 430px) {
+        .panel:has(.toolkit) {
+          padding: 19px 16px;
+        }
+        .toolkit li {
+          font-size: 14px;
+          gap: 6px;
+        }
+        .toolkit img {
+          width: 22px;
+          height: 22px;
+        }
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.min.js",
+          "three/addons/": "./vendor/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div id="scene"></div>
+    <div id="load">Growing the island…</div>
+    <nav class="map">
+      <strong>Island guide</strong>
+      <div id="nav"></div>
+    </nav>
+    <div class="bottom">
+      <span>Drag to explore · Scroll to zoom</span
+      ><span class="mobile-note">Tap to explore</span>
+    </div>
+    <div class="toolbar">
+      <button id="minus" title="Zoom out">−</button
+      ><button id="plus" title="Zoom in">+</button
+      ><button id="reset" title="Reset view">⌂</button>
+    </div>
+    <aside class="panel" id="panel" hidden>
+      <button class="close" id="close">×</button>
+      <div id="panelBody"></div>
+    </aside>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
