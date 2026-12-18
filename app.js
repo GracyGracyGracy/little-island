@@ -78,7 +78,7 @@ const destinations = [
     name: "Bookhouse · Certificates",
     color: "#b56e4d",
     title: "The Bookhouse",
-    sub: "AI workshop & credentials",
+    sub: "Certificates & achievements",
     at: [-4.5, 0, 2.7],
     height: 3.3,
     obj: cottage(0x839857),
@@ -282,6 +282,17 @@ function open(id) {
   }
   if (id === "workshop") {
     body.innerHTML +=
+      `<article class="card bmc">
+        <label>Bloomberg for Education · <time datetime="2025-09-16">September 16, 2025</time></label>
+        <h3>Bloomberg Market Concepts</h3>
+        <a href="./certificates/bloomberg-market-concepts.pdf" target="_blank" rel="noopener">
+          <img src="./certificates/bloomberg-market-concepts.jpg" alt="Bloomberg Market Concepts certificate of completion awarded to Shuyan CHEN. Open the PDF." width="1000" height="708">
+        </a>
+        <div class="bmc-actions">
+          <a class="link" href="./certificates/bloomberg-market-concepts.pdf" target="_blank" rel="noopener">View PDF</a>
+          <a href="https://portal.bloombergforeducation.com/certificates/r874afvy7gK5mSQbU78WGtfF" target="_blank" rel="noopener noreferrer">Verify with Bloomberg ↗</a>
+        </div>
+      </article>` +
       '<div class="cover">AI Workshop</div>' +
       card(
         "AI Workshop certificates",
@@ -315,11 +326,6 @@ function open(id) {
               : ""),
         )
         .join("") +
-      card(
-        "Bloomberg Market Concepts",
-        "Certification",
-        "Bloomberg Market Concepts certification.",
-      ) +
       card(
         "Codex-assisted automation",
         "Selected achievement",

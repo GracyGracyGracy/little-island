@@ -181,6 +181,31 @@
         font-size: 12px;
         color: #797e6e;
       }
+      .bmc {
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+      }
+      .bmc img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+      .bmc-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        font-size: 14px;
+      }
+      .bmc-actions a {
+        color: #35493e;
+        text-underline-offset: 3px;
+      }
+      .bmc-actions a.link {
+        padding: 7px 14px;
+      }
       .cover {
         display: grid;
         place-items: center;
@@ -514,6 +539,6 @@
       <button class="close" id="close">×</button>
       <div id="panelBody"></div>
     </aside>
-    <script type="module" src="./app.js"></script>
+    <script type="module" src="./app.js?v=bmc-20250916"></script>
   </body>
 </html>
